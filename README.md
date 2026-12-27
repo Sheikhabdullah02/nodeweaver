@@ -1,4 +1,4 @@
-# Nodeweaver
+# Nodeweaver: an MPI cluster on Azure virtual machines
 
 A small computing cluster made of three Azure virtual machines, and a test of how much faster it really is.
 
