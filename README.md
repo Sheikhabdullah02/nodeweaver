@@ -4,6 +4,8 @@ A small computing cluster made of three Azure virtual machines, and a test of ho
 
 ![Measured speedup against perfect speedup](speedup.png)
 
+Read the [case study](https://sheikhabdullah-dev.github.io/work/nodeweaver/).
+
 ## What it found
 
 | Processes | Machines | Time | Faster by | Efficiency |
@@ -22,6 +24,22 @@ For this kind of work, three machines with one process each would probably do ne
 - One head node starts the job and shares it with two workers over a private network, using MPI.
 - Each process adds up its own slices of the area that equals pi. The head node combines them.
 - The time is that of the slowest process, and the best of five runs.
+
+## Try it on one computer
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+mpirun -np 2 python3 benchmark.py
+```
+
+`python3 plot.py` redraws the chart from the saved Azure times. To test the sums and how the work is shared out:
+
+```bash
+python3 -m unittest
+```
 
 ## Build the cluster
 
